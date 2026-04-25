@@ -1,0 +1,982 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+.oxfmtrc.json
+env.d.ts
+index.html
+package.json
+pnpm-workspace.yaml
+public/favicon.ico
+README.md
+src/App.vue
+src/assets/main.css
+src/layouts/DashboardLayout.vue
+src/main.ts
+src/router/index.ts
+src/views/CreateCurriculum.vue
+src/views/LandingView.vue
+src/views/LoginView.vue
+src/views/Orchestrator.vue
+src/views/ProcessingProgress.vue
+src/views/RegisterView.vue
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+.eslintcache
+
+# Cypress
+/cypress/videos/
+/cypress/screenshots/
+
+# Vitest
+__screenshots__/
+
+# Vite
+*.timestamp-*-*.mjs
+</file>
+
+<file path=".oxfmtrc.json">
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true
+}
+</file>
+
+<file path="env.d.ts">
+/// <reference types="vite/client" />
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vite App</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "um-hackathon-cicd",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "format": "oxfmt src/"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-vue-next": "^1.0.0",
+    "tailwind-merge": "^3.5.0",
+    "vue": "^3.5.32",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "@tsconfig/node24": "^24.0.4",
+    "@types/node": "^24.12.2",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "@vue/tsconfig": "^0.9.1",
+    "npm-run-all2": "^8.0.4",
+    "oxfmt": "^0.45.0",
+    "tailwindcss": "^4.2.4",
+    "typescript": "~6.0.0",
+    "vite": "^8.0.8",
+    "vite-plugin-vue-devtools": "^8.1.1",
+    "vue-tsc": "^3.2.6"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
+</file>
+
+<file path="pnpm-workspace.yaml">
+overrides:
+  'vue': 'beta'
+  '@vue/compiler-core': 'beta'
+  '@vue/compiler-dom': 'beta'
+  '@vue/compiler-sfc': 'beta'
+  '@vue/compiler-ssr': 'beta'
+  '@vue/compiler-vapor': 'beta'
+  '@vue/reactivity': 'beta'
+  '@vue/runtime-core': 'beta'
+  '@vue/runtime-dom': 'beta'
+  '@vue/runtime-vapor': 'beta'
+  '@vue/server-renderer': 'beta'
+  '@vue/shared': 'beta'
+  '@vue/compat': 'beta'
+
+peerDependencyRules:
+  allowAny:
+    - 'vue'
+</file>
+
+<file path="README.md">
+# um-hackathon-cicd
+
+This template should help get you started developing with Vue 3 in Vite.
+
+## Recommended IDE Setup
+
+[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+
+## Recommended Browser Setup
+
+- Chromium-based browsers (Chrome, Edge, Brave, etc.):
+  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
+  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
+- Firefox:
+  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
+  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+
+## Type Support for `.vue` Imports in TS
+
+TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+
+## Customize configuration
+
+See [Vite Configuration Reference](https://vite.dev/config/).
+
+## Project Setup
+
+```sh
+pnpm install
+```
+
+### Compile and Hot-Reload for Development
+
+```sh
+pnpm dev
+```
+
+### Type-Check, Compile and Minify for Production
+
+```sh
+pnpm build
+```
+</file>
+
+<file path="src/App.vue">
+<template>
+  <RouterView />
+</template>
+
+<style>
+/* No styles needed here; main.css handles the global look */
+</style>
+</file>
+
+<file path="src/assets/main.css">
+@import "tailwindcss"; /* The standard v4 directive */
+
+@theme {
+  --color-brand-navy: #030712;
+  --color-brand-emerald: #10B981;
+}
+
+@layer base {
+  html, body {
+    @apply bg-brand-navy text-white antialiased;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl rounded-3xl transition-all duration-500 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)];
+  }
+
+  .glass-card:hover {
+    @apply bg-white/[0.06] border-white/[0.15] -translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.6)];
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(16, 185, 129, 0.4);
+  }
+}
+</file>
+
+<file path="src/layouts/DashboardLayout.vue">
+<script setup>
+import { 
+  LucideLayoutDashboard, 
+  LucidePlusCircle, 
+  LucideLibrary, 
+  LucideHistory, 
+  LucideSettings,
+  LucideLogOut
+} from 'lucide-vue-next'
+
+const navItems = [
+  { name: 'Orchestrator', icon: LucideLayoutDashboard, path: '/dashboard' },
+  { name: 'New Curriculum', icon: LucidePlusCircle, path: '/create' },
+  { name: 'Content Library', icon: LucideLibrary, path: '/library' },
+  { name: 'Version History', icon: LucideHistory, path: '/history' },
+]
+</script>
+
+<template>
+  <div class="flex min-h-screen bg-brand-navy">
+    <aside class="w-64 border-r border-white/5 bg-white/[0.01] backdrop-blur-xl flex flex-col fixed h-full z-30">
+      <div class="p-8 flex items-center gap-3">
+        <div class="w-8 h-8 bg-brand-emerald rounded-lg flex items-center justify-center">
+          <LucidePlusCircle class="text-brand-navy" :size="20" />
+        </div>
+        <span class="text-xl font-black tracking-tighter">EDU<span class="text-brand-emerald">CI/CD</span></span>
+      </div>
+
+      <nav class="flex-1 px-4 space-y-2">
+        <router-link 
+          v-for="item in navItems" 
+          :key="item.name"
+          :to="item.path"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all group hover:bg-white/5 text-gray-400 hover:text-brand-emerald"
+          active-class="bg-brand-emerald/10 !text-brand-emerald border border-brand-emerald/20"
+        >
+          <component :is="item.icon" :size="20" />
+          <span class="font-bold text-sm">{{ item.name }}</span>
+        </router-link>
+      </nav>
+
+      <div class="p-6 border-t border-white/5">
+        <button class="flex items-center gap-3 w-full px-4 py-3 text-gray-500 hover:text-red-400 transition-colors">
+          <LucideLogOut :size="20" />
+          <span class="font-bold text-sm">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 ml-64 p-10 relative">
+      <div class="max-w-6xl mx-auto">
+        <RouterView />
+      </div>
+    </main>
+  </div>
+</template>
+</file>
+
+<file path="src/main.ts">
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from "./router/index";
+import './assets/main.css'
+
+const app = createApp(App)
+
+app.use(router) // This line is critical!
+app.mount('#app')
+</file>
+
+<file path="src/router/index.ts">
+import { createRouter, createWebHistory } from 'vue-router'
+
+// Public & Auth Views
+import LandingView from '../views/LandingView.vue'
+import LoginView from '../views/LoginView.vue'
+import RegisterView from '../views/RegisterView.vue'
+
+// Layouts
+import DashboardLayout from '../layouts/DashboardLayout.vue'
+
+// Dashboard & Agent Layer Views
+import OrchestratorView from '../views/Orchestrator.vue'
+import CreateCurriculum from '../views/CreateCurriculum.vue'
+import ProcessingProgress from '../views/ProcessingProgress.vue'
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/',
+      name: 'landing',
+      component: LandingView
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginView
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: RegisterView
+    },
+    {
+      // Main System Shell (Architecture Shell)
+      path: '/app',
+      component: DashboardLayout,
+      children: [
+        {
+          path: 'dashboard',
+          name: 'dashboard',
+          component: OrchestratorView
+        },
+        {
+          path: 'create',
+          name: 'create',
+          component: CreateCurriculum
+        },
+        {
+          path: 'processing',
+          name: 'processing',
+          component: ProcessingProgress
+        }
+      ]
+    },
+    // Redirect unknown paths to landing
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/'
+    }
+  ],
+  scrollBehavior() {
+    return { top: 0 }
+  }
+})
+
+export default router
+</file>
+
+<file path="src/views/CreateCurriculum.vue">
+<script setup>
+import { ref } from 'vue'
+import { 
+  LucideFileText, 
+  LucideUpload, 
+  LucideSparkles, 
+  LucideInfo, 
+  LucideFileCheck,
+  LucideX 
+} from 'lucide-vue-next'
+
+// State for the Input Processing Layer
+const inputText = ref('')
+const fileInput = ref(null)
+const selectedFile = ref(null)
+const isProcessing = ref(false)
+
+// Function to trigger the native OS file explorer
+const triggerFileUpload = () => {
+  fileInput.value.click()
+}
+
+// Function to handle the file selection from Document Extractor
+const handleFileChange = (event) => {
+  const file = event.target.files[0]
+  if (file) {
+    selectedFile.value = file
+    console.log('Document captured:', file.name)
+  }
+}
+
+// Logic to clear the file
+const removeFile = (e) => {
+  e.stopPropagation() // Prevent triggering the file explorer again
+  selectedFile.value = null
+  if (fileInput.value) fileInput.value.value = ''
+}
+
+const handleGenerate = () => {
+  isProcessing.value = true
+  
+  // Transition to the Agent Stepper
+  setTimeout(() => {
+    router.push('/app/processing')
+  }, 800)
+}
+</script>
+
+<template>
+  <div class="max-w-4xl mx-auto space-y-10 animate-in slide-in-from-bottom-4 duration-700">
+    
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 bg-brand-emerald/20 rounded-2xl flex items-center justify-center text-brand-emerald">
+        <span class="text-xl font-black text-glow">01</span>
+      </div>
+      <div>
+        <h1 class="text-3xl font-black tracking-tight">Input Processing</h1>
+        <p class="text-gray-400 text-lg">Upload your raw curriculum data to initialize the Agent Layer.</p>
+      </div>
+    </div>
+
+    <div class="grid gap-8">
+      <div class="glass-card p-8">
+        <label class="block text-sm font-black uppercase tracking-widest text-gray-500 mb-4">
+          Raw Text / Notes
+        </label>
+        <textarea 
+          v-model="inputText"
+          placeholder="Paste your module learning outcomes, weekly topics, or messy lecture notes here..."
+          class="w-full h-64 bg-white/[0.02] border border-white/10 rounded-2xl p-6 text-white placeholder:text-gray-600 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald outline-none transition-all resize-none shadow-inner"
+        ></textarea>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        
+        <div 
+          @click="triggerFileUpload"
+          class="glass-card p-8 border-dashed border-white/10 flex flex-col items-center justify-center text-center group cursor-pointer hover:border-brand-emerald/50 transition-all relative overflow-hidden"
+        >
+          <input 
+            type="file" 
+            ref="fileInput" 
+            @change="handleFileChange" 
+            class="hidden" 
+            accept=".pdf,.doc,.docx"
+          />
+
+          <div v-if="!selectedFile" class="flex flex-col items-center">
+            <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform group-hover:bg-brand-emerald/10">
+              <LucideUpload class="text-gray-400 group-hover:text-brand-emerald" :size="32" />
+            </div>
+            <h3 class="font-bold mb-1">Upload PDF/Doc</h3>
+            <p class="text-xs text-gray-500 tracking-wide">Syllabus or Existing Course Outline</p>
+          </div>
+
+          <div v-else class="flex flex-col items-center animate-in zoom-in duration-300 w-full px-4">
+            <div class="w-16 h-16 bg-brand-emerald/20 rounded-full flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+              <LucideFileCheck class="text-brand-emerald" :size="32" />
+            </div>
+            <h3 class="font-bold text-brand-emerald mb-1 truncate max-w-full">
+              {{ selectedFile.name }}
+            </h3>
+            <p class="text-xs text-gray-500">Document ready for GLM parsing</p>
+            
+            <button 
+              @click="removeFile"
+              class="mt-4 flex items-center gap-1.5 text-xs text-red-400/80 hover:text-red-400 font-bold transition-colors"
+            >
+              <LucideX :size="14" /> Remove Document
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card p-8 bg-brand-emerald/[0.03] border-brand-emerald/10 flex items-start gap-5">
+          <div class="w-10 h-10 rounded-xl bg-brand-emerald/10 flex items-center justify-center shrink-0">
+            <LucideInfo class="text-brand-emerald" :size="20" />
+          </div>
+          <div>
+            <h3 class="font-bold text-brand-emerald mb-2">Orchestrator Tip</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              The **Intent Agent** works best when you provide a mix of learning outcomes and specific technical stack requirements. 
+              <br><br>
+              Try to include keywords like <span class="text-white font-mono text-xs">"Week 1"</span> or <span class="text-white font-mono text-xs">"Lab session"</span> for better sequencing.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-4">
+        <button 
+          @click="handleGenerate"
+          :disabled="(!inputText && !selectedFile) || isProcessing"
+          class="group relative overflow-hidden bg-brand-emerald text-brand-navy px-10 py-5 rounded-2xl font-black text-xl flex items-center gap-3 hover:shadow-[0_0_40px_rgba(16,185,129,0.4)] hover:-translate-y-1 active:translate-y-0 disabled:opacity-30 disabled:grayscale disabled:hover:translate-y-0 transition-all"
+        >
+          <span v-if="!isProcessing" class="flex items-center gap-3">
+            Initialize GLM 
+            <LucideSparkles :size="24" class="group-hover:rotate-12 transition-transform" />
+          </span>
+          <span v-else class="flex items-center gap-3">
+            Engaging Orchestrator...
+            <div class="w-5 h-5 border-4 border-brand-navy/30 border-t-brand-navy rounded-full animate-spin"></div>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="src/views/LandingView.vue">
+<script setup>
+import { LucideZap, LucideArrowRight, LucideCheckCircle, LucideMousePointer2 } from 'lucide-vue-next'
+</script>
+
+<template>
+  <div class="min-h-screen relative overflow-x-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-brand-emerald/10 blur-[120px] rounded-full pointer-events-none"></div>
+    
+    <nav class="container mx-auto px-8 py-10 flex justify-between items-center relative z-20">
+      <div class="flex items-center gap-3 group cursor-pointer">
+        <div class="w-10 h-10 bg-brand-emerald rounded-xl flex items-center justify-center rotate-3 group-hover:rotate-12 transition-transform">
+          <LucideZap class="text-brand-navy" :size="24" fill="currentColor" />
+        </div>
+        <span class="text-2xl font-black tracking-tighter">ILHAM<span class="text-brand-emerald">.ai</span></span>
+      </div>
+      <router-link to="/login" class="px-6 py-2.5 rounded-full bg-white text-brand-navy font-bold hover:scale-105 transition-transform">
+        Enter Portal
+      </router-link>
+    </nav>
+
+    <header class="container mx-auto px-6 py-20 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm font-medium mb-10 hover:bg-white/10 transition-colors cursor-default">
+        <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+        v1.0 Now Open for UM Faculty
+      </div>
+      
+      <h1 class="text-6xl md:text-8xl font-black tracking-tight leading-[1.1] mb-8">
+        Engineering the <br />
+        <span class="text-brand-emerald text-glow italic">Modern</span> Curriculum.
+      </h1>
+      
+      <p class="text-gray-400 text-xl max-w-2xl mx-auto leading-relaxed mb-12">
+        The first CI/CD pipeline built for education. Automate generation, 
+        synchronize with real-world research, and evolve content in real-time.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+        <button class="w-full sm:w-auto bg-brand-emerald text-brand-navy px-10 py-5 rounded-2xl font-black text-lg flex items-center justify-center gap-3 hover:shadow-[0_0_40px_rgba(16,185,129,0.4)] transition-all">
+          Build Your First Course <LucideArrowRight :size="22" />
+        </button>
+        <div class="flex items-center gap-4 text-gray-500 font-medium">
+          <LucideCheckCircle :size="18" class="text-brand-emerald" /> No-code Setup
+          <LucideCheckCircle :size="18" class="text-brand-emerald" /> RAG-Enabled
+        </div>
+      </div>
+    </header>
+
+    <section class="container mx-auto px-6 py-24 grid md:grid-cols-3 gap-6 relative z-10">
+      <div class="md:col-span-2 glass-card p-10 flex flex-col justify-between min-h-[300px]">
+        <div>
+          <h3 class="text-3xl font-bold mb-4">Research-to-Lecture Bridge</h3>
+          <p class="text-gray-400 text-lg max-w-md">Our agents scan Google Scholar and News APIs daily, suggesting updates to your slides when new breakthroughs are published.</p>
+        </div>
+        <div class="mt-8 p-4 bg-black/40 rounded-xl border border-white/5 flex items-center justify-between">
+          <span class="text-sm text-brand-emerald font-mono">Status: Researching AI Ethics v2.4...</span>
+          <div class="flex -space-x-2">
+            <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-brand-navy"></div>
+            <div class="w-8 h-8 rounded-full bg-gray-600 border-2 border-brand-navy"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="glass-card p-10 bg-brand-emerald/5 border-brand-emerald/20">
+        <LucideMousePointer2 class="text-brand-emerald mb-6" :size="40" />
+        <h3 class="text-2xl font-bold mb-4">Intent Parsing</h3>
+        <p class="text-gray-400">Turn messy notes into a 12-week structured syllabus in under 60 seconds.</p>
+      </div>
+    </section>
+  </div>
+</template>
+</file>
+
+<file path="src/views/LoginView.vue">
+<script setup>
+import { LucideLock, LucideMail, LucideArrowRight } from 'lucide-vue-next'
+</script>
+
+<template>
+  <div class="min-h-screen flex items-center justify-center px-6 relative">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-emerald/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="glass-card w-full max-w-md p-10 relative z-10 border-white/10">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-black tracking-tight mb-2">Welcome Back</h2>
+        <p class="text-gray-400">Access your EDU CI/CD Dashboard</p>
+      </div>
+
+      <form @submit.prevent class="space-y-6">
+        <div>
+          <label class="block text-sm font-bold text-gray-400 mb-2">University Email</label>
+          <div class="relative">
+            <LucideMail class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" :size="18" />
+            <input type="email" placeholder="name@university.edu" class="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald outline-none transition-all" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-gray-400 mb-2">Password</label>
+          <div class="relative">
+            <LucideLock class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" :size="18" />
+            <input type="password" placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald outline-none transition-all" />
+          </div>
+        </div>
+
+        <button class="w-full bg-brand-emerald text-brand-navy py-4 rounded-xl font-black flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all">
+          Sign In <LucideArrowRight :size="18" />
+        </button>
+      </form>
+
+      <div class="mt-8 text-center text-sm">
+        <span class="text-gray-500">New to the platform?</span>
+        <router-link to="/register" class="text-brand-emerald font-bold ml-2 hover:underline">Create Faculty Account</router-link>
+      </div>
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="src/views/Orchestrator.vue">
+<script setup>
+import { LucideTerminal, LucideBrainCircuit, LucideSparkles, LucideActivity } from 'lucide-vue-next'
+</script>
+
+<template>
+  <div class="space-y-8 animate-in fade-in duration-700">
+    <div class="flex justify-between items-end">
+      <div>
+        <h1 class="text-4xl font-black tracking-tight mb-2">GLM Orchestrator</h1>
+        <p class="text-gray-400">Monitoring multi-step curriculum generation logic.</p>
+      </div>
+      <div class="flex items-center gap-2 px-4 py-2 bg-brand-emerald/10 border border-brand-emerald/20 rounded-lg text-brand-emerald text-xs font-bold uppercase tracking-widest">
+        <LucideActivity :size="14" /> System Online
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass-card p-6 border-brand-emerald/20 bg-brand-emerald/5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></div>
+          <span class="text-sm font-bold text-brand-emerald">ORCHESTRATOR READY</span>
+        </div>
+        <LucideBrainCircuit class="text-white mb-4" :size="32" />
+        <h3 class="text-lg font-bold">Awaiting Input</h3>
+        <p class="text-sm text-gray-500 mt-2">Ready to pass outputs between Intent and Planner agents[cite: 9].</p>
+      </div>
+
+      <div class="glass-card p-6 opacity-50 grayscale">
+        <LucideTerminal class="text-white mb-4" :size="32" />
+        <h3 class="text-lg font-bold">Research Agent</h3>
+        <p class="text-sm text-gray-500 mt-2">Waiting to sync with Scholar & News APIs[cite: 17].</p>
+      </div>
+
+      <div class="glass-card p-6 opacity-50 grayscale">
+        <LucideSparkles class="text-white mb-4" :size="32" />
+        <h3 class="text-lg font-bold">CI/CD Loop</h3>
+        <p class="text-sm text-gray-400 mt-2">Monitors for "new research" evaluation triggers[cite: 9].</p>
+      </div>
+    </div>
+
+    <div class="glass-card p-16 border-dashed border-white/10 flex flex-col items-center justify-center text-center">
+      <div class="bg-white/5 p-6 rounded-full mb-6">
+        <LucideBrainCircuit class="text-gray-600" :size="64" />
+      </div>
+      <h2 class="text-2xl font-bold mb-3">Initialize Curriculum Pipeline</h2>
+      <p class="text-gray-400 max-w-sm mb-10 leading-relaxed">
+        Start by providing raw text or a syllabus. The GLM will then decide which agent to call next[cite: 10].
+      </p>
+      <router-link to="/app/create" class="bg-white text-brand-navy px-10 py-4 rounded-2xl font-black hover:scale-105 transition-transform shadow-xl">
+        Begin New Session
+      </router-link>
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="src/views/ProcessingProgress.vue">
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { 
+  LucideBrainCircuit, 
+  LucideSearch, 
+  LucideListOrdered, 
+  LucideCheckCircle2,
+  LucideLoader2
+} from 'lucide-vue-next'
+
+const router = useRouter()
+const currentStep = ref(0)
+
+const steps = [
+  { id: 'intent', name: 'Intent Agent', desc: 'Parsing raw notes into learning outcomes...', icon: LucideBrainCircuit },
+  { id: 'research', name: 'Research Agent', desc: 'Syncing with Scholar & News APIs...', icon: LucideSearch },
+  { id: 'sequencing', name: 'Sequencing Agent', desc: 'Organizing 12-week progression...', icon: LucideListOrdered }
+]
+
+onMounted(() => {
+  // Simulate the GLM Orchestrator moving through the Agent Layer
+  const interval = setInterval(() => {
+    if (currentStep.value < steps.length - 1) {
+      currentStep.value++
+    } else {
+      clearInterval(interval)
+      // Once finished, move to the Output Layer (Task 2.1)
+      setTimeout(() => router.push('/app/dashboard'), 1500)
+    }
+  }, 3000) // 3 seconds per agent reasoning
+})
+</script>
+
+<template>
+  <div class="max-w-2xl mx-auto py-20">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-black mb-4">GLM Orchestrator is Reasoning</h2>
+      <p class="text-gray-400 italic">"Deciding which agent to use and passing outputs..."</p>
+    </div>
+
+    <div class="space-y-6">
+      <div 
+        v-for="(step, index) in steps" 
+        :key="step.id"
+        :class="[
+          'glass-card p-8 flex items-center gap-6 transition-all duration-500',
+          currentStep === index ? 'border-brand-emerald bg-brand-emerald/10 scale-105' : 'opacity-40 grayscale'
+        ]"
+      >
+        <div class="relative">
+          <div :class="[
+            'w-14 h-14 rounded-2xl flex items-center justify-center transition-colors',
+            currentStep >= index ? 'bg-brand-emerald text-brand-navy' : 'bg-white/5 text-gray-500'
+          ]">
+            <component :is="step.icon" :size="28" />
+          </div>
+          <div v-if="currentStep > index" class="absolute -top-2 -right-2 bg-brand-navy rounded-full text-brand-emerald">
+            <LucideCheckCircle2 :size="20" fill="currentColor" class="text-brand-navy" />
+          </div>
+        </div>
+
+        <div class="flex-1">
+          <h3 class="font-bold text-xl">{{ step.name }}</h3>
+          <p class="text-sm text-gray-400">{{ step.desc }}</p>
+        </div>
+
+        <div v-if="currentStep === index" class="animate-spin text-brand-emerald">
+          <LucideLoader2 :size="24" />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 p-6 bg-black/40 rounded-2xl border border-white/5 font-mono text-xs text-gray-500">
+      <p class="text-brand-emerald mb-2 tracking-widest uppercase font-bold">State Log:</p>
+      <div class="space-y-1">
+        <p v-if="currentStep >= 0">> [Intent] Raw data converted to JSON structure.</p>
+        <p v-if="currentStep >= 1">> [Research] 4 recent papers found for "Transformer Architectures".</p>
+        <p v-if="currentStep >= 2">> [Sequencing] Prerequisites validated against UM CS core.</p>
+      </div>
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="src/views/RegisterView.vue">
+<script setup>
+import { LucideUser, LucideMail, LucideBuilding, LucideArrowRight } from 'lucide-vue-next'
+</script>
+
+<template>
+  <div class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="glass-card w-full max-w-lg p-10 border-white/10">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-black tracking-tight mb-2">Get Started</h2>
+        <p class="text-gray-400">Join the UM Academic CI/CD Pipeline</p>
+      </div>
+
+      <form @submit.prevent class="grid grid-cols-1 gap-6">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-400 mb-2">First Name</label>
+            <input type="text" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 focus:border-brand-emerald outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-400 mb-2">Last Name</label>
+            <input type="text" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 focus:border-brand-emerald outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-gray-400 mb-2">Institution</label>
+          <div class="relative">
+            <LucideBuilding class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" :size="18" />
+            <input type="text" placeholder="e.g. University of Malaya" class="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 focus:border-brand-emerald outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-gray-400 mb-2">Email Address</label>
+          <div class="relative">
+            <LucideMail class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" :size="18" />
+            <input type="email" class="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-12 pr-4 focus:border-brand-emerald outline-none" />
+          </div>
+        </div>
+
+        <button class="w-full bg-brand-emerald text-brand-navy py-4 rounded-xl font-black flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all">
+          Create Account <LucideArrowRight :size="18" />
+        </button>
+      </form>
+
+      <p class="mt-8 text-center text-sm text-gray-500">
+        Already have an account? <router-link to="/login" class="text-brand-emerald font-bold ml-1">Sign In</router-link>
+      </p>
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="tsconfig.app.json">
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
+  "exclude": ["src/**/__tests__/*"],
+  "compilerOptions": {
+    // Extra safety for array and object lookups, but may have false positives.
+    "noUncheckedIndexedAccess": true,
+
+    // Path mapping for cleaner imports.
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
+    // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.
+    // Specified here to keep it out of the root directory.
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
+  }
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    },
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}
+</file>
+
+<file path="tsconfig.node.json">
+// TSConfig for modules that run in Node.js environment via either transpilation or type-stripping.
+{
+  "extends": "@tsconfig/node24/tsconfig.json",
+  "include": [
+    "vite.config.*",
+    "vitest.config.*",
+    "cypress.config.*",
+    "playwright.config.*",
+    "eslint.config.*"
+  ],
+  "compilerOptions": {
+    // Most tools use transpilation instead of Node.js's native type-stripping.
+    // Bundler mode provides a smoother developer experience.
+    "module": "preserve",
+    "moduleResolution": "bundler",
+
+    // Include Node.js types and avoid accidentally including other `@types/*` packages.
+    "types": ["node"],
+
+    // Disable emitting output during `vue-tsc --build`, which is used for type-checking only.
+    "noEmit": true,
+
+    // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.
+    // Specified here to keep it out of the root directory.
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+  }
+}
+</file>
+
+<file path="vite.config.ts">
+import { fileURLToPath, URL } from 'node:url'
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import vueDevTools from 'vite-plugin-vue-devtools'
+import tailwindcss from '@tailwindcss/vite' // 1. Add this import
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    vueDevTools(),
+    tailwindcss(), // 2. Add this plugin to the array
+  ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url))
+    },
+  },
+})
+</file>
+
+</files>

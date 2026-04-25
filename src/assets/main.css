@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* 1. Design System Theme */
+@theme {
+  --color-brand-navy: #030712;
+  --color-brand-emerald: #10B981;
+}
+
+/* 2. Global Reset & Academic Precision */
+@layer base {
+  html, body {
+    @apply bg-brand-navy text-white antialiased selection:bg-brand-emerald/30;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Fix for invisible Dropdown/Select fields */
+  select {
+    @apply appearance-none cursor-pointer;
+    /* Custom SVG Arrow for consistency */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2310B981' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25em 1.25em;
+  }
+
+  /* Ensures options are visible on all Operating Systems */
+  select option {
+    background-color: #111827; /* Dark gray/black background */
+    color: white;
+    padding: 10px;
+  }
+}
+
+/* 3. Entlify-Inspired Glassmorphism */
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl rounded-3xl transition-all duration-500;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-card:hover {
+    @apply bg-white/[0.06] border-white/[0.15] -translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.6)];
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(16, 185, 129, 0.4);
+  }
+
+  /* Sleek Scrollbar for the Textarea and Main View */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-brand-emerald/30 transition-colors;
+  }
+}
+
+/* 4. Animation for the "Living" AI feel */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.98); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s infinite ease-in-out;
+}
+
+/* Page Transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
